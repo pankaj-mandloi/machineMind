@@ -183,6 +183,8 @@ export type MachineWhereInput = {
   model?: Prisma.StringFilter<"Machine"> | string
   status?: Prisma.StringFilter<"Machine"> | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
+  alerts?: Prisma.AlertListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
 }
 
 export type MachineOrderByWithRelationInput = {
@@ -192,6 +194,8 @@ export type MachineOrderByWithRelationInput = {
   model?: Prisma.SortOrder
   status?: Prisma.SortOrder
   customer?: Prisma.CustomerOrderByWithRelationInput
+  alerts?: Prisma.AlertOrderByRelationAggregateInput
+  tickets?: Prisma.TicketOrderByRelationAggregateInput
 }
 
 export type MachineWhereUniqueInput = Prisma.AtLeast<{
@@ -204,6 +208,8 @@ export type MachineWhereUniqueInput = Prisma.AtLeast<{
   model?: Prisma.StringFilter<"Machine"> | string
   status?: Prisma.StringFilter<"Machine"> | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
+  alerts?: Prisma.AlertListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
 }, "id">
 
 export type MachineOrderByWithAggregationInput = {
@@ -234,6 +240,8 @@ export type MachineCreateInput = {
   model: string
   status: string
   customer: Prisma.CustomerCreateNestedOneWithoutMachinesInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutMachineInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutMachineInput
 }
 
 export type MachineUncheckedCreateInput = {
@@ -242,6 +250,8 @@ export type MachineUncheckedCreateInput = {
   name: string
   model: string
   status: string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutMachineInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutMachineInput
 }
 
 export type MachineUpdateInput = {
@@ -250,6 +260,8 @@ export type MachineUpdateInput = {
   model?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutMachinesNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutMachineNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutMachineNestedInput
 }
 
 export type MachineUncheckedUpdateInput = {
@@ -258,6 +270,8 @@ export type MachineUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   model?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutMachineNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutMachineNestedInput
 }
 
 export type MachineCreateManyInput = {
@@ -317,6 +331,11 @@ export type MachineMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
 }
 
+export type MachineScalarRelationFilter = {
+  is?: Prisma.MachineWhereInput
+  isNot?: Prisma.MachineWhereInput
+}
+
 export type MachineCreateNestedManyWithoutCustomerInput = {
   create?: Prisma.XOR<Prisma.MachineCreateWithoutCustomerInput, Prisma.MachineUncheckedCreateWithoutCustomerInput> | Prisma.MachineCreateWithoutCustomerInput[] | Prisma.MachineUncheckedCreateWithoutCustomerInput[]
   connectOrCreate?: Prisma.MachineCreateOrConnectWithoutCustomerInput | Prisma.MachineCreateOrConnectWithoutCustomerInput[]
@@ -359,11 +378,41 @@ export type MachineUncheckedUpdateManyWithoutCustomerNestedInput = {
   deleteMany?: Prisma.MachineScalarWhereInput | Prisma.MachineScalarWhereInput[]
 }
 
+export type MachineCreateNestedOneWithoutAlertsInput = {
+  create?: Prisma.XOR<Prisma.MachineCreateWithoutAlertsInput, Prisma.MachineUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.MachineCreateOrConnectWithoutAlertsInput
+  connect?: Prisma.MachineWhereUniqueInput
+}
+
+export type MachineUpdateOneRequiredWithoutAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.MachineCreateWithoutAlertsInput, Prisma.MachineUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.MachineCreateOrConnectWithoutAlertsInput
+  upsert?: Prisma.MachineUpsertWithoutAlertsInput
+  connect?: Prisma.MachineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MachineUpdateToOneWithWhereWithoutAlertsInput, Prisma.MachineUpdateWithoutAlertsInput>, Prisma.MachineUncheckedUpdateWithoutAlertsInput>
+}
+
+export type MachineCreateNestedOneWithoutTicketsInput = {
+  create?: Prisma.XOR<Prisma.MachineCreateWithoutTicketsInput, Prisma.MachineUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.MachineCreateOrConnectWithoutTicketsInput
+  connect?: Prisma.MachineWhereUniqueInput
+}
+
+export type MachineUpdateOneRequiredWithoutTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.MachineCreateWithoutTicketsInput, Prisma.MachineUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.MachineCreateOrConnectWithoutTicketsInput
+  upsert?: Prisma.MachineUpsertWithoutTicketsInput
+  connect?: Prisma.MachineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MachineUpdateToOneWithWhereWithoutTicketsInput, Prisma.MachineUpdateWithoutTicketsInput>, Prisma.MachineUncheckedUpdateWithoutTicketsInput>
+}
+
 export type MachineCreateWithoutCustomerInput = {
   id?: string
   name: string
   model: string
   status: string
+  alerts?: Prisma.AlertCreateNestedManyWithoutMachineInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutMachineInput
 }
 
 export type MachineUncheckedCreateWithoutCustomerInput = {
@@ -371,6 +420,8 @@ export type MachineUncheckedCreateWithoutCustomerInput = {
   name: string
   model: string
   status: string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutMachineInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutMachineInput
 }
 
 export type MachineCreateOrConnectWithoutCustomerInput = {
@@ -410,6 +461,110 @@ export type MachineScalarWhereInput = {
   status?: Prisma.StringFilter<"Machine"> | string
 }
 
+export type MachineCreateWithoutAlertsInput = {
+  id?: string
+  name: string
+  model: string
+  status: string
+  customer: Prisma.CustomerCreateNestedOneWithoutMachinesInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutMachineInput
+}
+
+export type MachineUncheckedCreateWithoutAlertsInput = {
+  id?: string
+  customerId: string
+  name: string
+  model: string
+  status: string
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutMachineInput
+}
+
+export type MachineCreateOrConnectWithoutAlertsInput = {
+  where: Prisma.MachineWhereUniqueInput
+  create: Prisma.XOR<Prisma.MachineCreateWithoutAlertsInput, Prisma.MachineUncheckedCreateWithoutAlertsInput>
+}
+
+export type MachineUpsertWithoutAlertsInput = {
+  update: Prisma.XOR<Prisma.MachineUpdateWithoutAlertsInput, Prisma.MachineUncheckedUpdateWithoutAlertsInput>
+  create: Prisma.XOR<Prisma.MachineCreateWithoutAlertsInput, Prisma.MachineUncheckedCreateWithoutAlertsInput>
+  where?: Prisma.MachineWhereInput
+}
+
+export type MachineUpdateToOneWithWhereWithoutAlertsInput = {
+  where?: Prisma.MachineWhereInput
+  data: Prisma.XOR<Prisma.MachineUpdateWithoutAlertsInput, Prisma.MachineUncheckedUpdateWithoutAlertsInput>
+}
+
+export type MachineUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutMachinesNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutMachineNestedInput
+}
+
+export type MachineUncheckedUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutMachineNestedInput
+}
+
+export type MachineCreateWithoutTicketsInput = {
+  id?: string
+  name: string
+  model: string
+  status: string
+  customer: Prisma.CustomerCreateNestedOneWithoutMachinesInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutMachineInput
+}
+
+export type MachineUncheckedCreateWithoutTicketsInput = {
+  id?: string
+  customerId: string
+  name: string
+  model: string
+  status: string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutMachineInput
+}
+
+export type MachineCreateOrConnectWithoutTicketsInput = {
+  where: Prisma.MachineWhereUniqueInput
+  create: Prisma.XOR<Prisma.MachineCreateWithoutTicketsInput, Prisma.MachineUncheckedCreateWithoutTicketsInput>
+}
+
+export type MachineUpsertWithoutTicketsInput = {
+  update: Prisma.XOR<Prisma.MachineUpdateWithoutTicketsInput, Prisma.MachineUncheckedUpdateWithoutTicketsInput>
+  create: Prisma.XOR<Prisma.MachineCreateWithoutTicketsInput, Prisma.MachineUncheckedCreateWithoutTicketsInput>
+  where?: Prisma.MachineWhereInput
+}
+
+export type MachineUpdateToOneWithWhereWithoutTicketsInput = {
+  where?: Prisma.MachineWhereInput
+  data: Prisma.XOR<Prisma.MachineUpdateWithoutTicketsInput, Prisma.MachineUncheckedUpdateWithoutTicketsInput>
+}
+
+export type MachineUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutMachinesNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutMachineNestedInput
+}
+
+export type MachineUncheckedUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutMachineNestedInput
+}
+
 export type MachineCreateManyCustomerInput = {
   id?: string
   name: string
@@ -422,6 +577,8 @@ export type MachineUpdateWithoutCustomerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   model?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  alerts?: Prisma.AlertUpdateManyWithoutMachineNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutMachineNestedInput
 }
 
 export type MachineUncheckedUpdateWithoutCustomerInput = {
@@ -429,6 +586,8 @@ export type MachineUncheckedUpdateWithoutCustomerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   model?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutMachineNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutMachineNestedInput
 }
 
 export type MachineUncheckedUpdateManyWithoutCustomerInput = {
@@ -439,6 +598,44 @@ export type MachineUncheckedUpdateManyWithoutCustomerInput = {
 }
 
 
+/**
+ * Count Type MachineCountOutputType
+ */
+
+export type MachineCountOutputType = {
+  alerts: number
+  tickets: number
+}
+
+export type MachineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  alerts?: boolean | MachineCountOutputTypeCountAlertsArgs
+  tickets?: boolean | MachineCountOutputTypeCountTicketsArgs
+}
+
+/**
+ * MachineCountOutputType without action
+ */
+export type MachineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MachineCountOutputType
+   */
+  select?: Prisma.MachineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MachineCountOutputType without action
+ */
+export type MachineCountOutputTypeCountAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AlertWhereInput
+}
+
+/**
+ * MachineCountOutputType without action
+ */
+export type MachineCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketWhereInput
+}
+
 
 export type MachineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -447,6 +644,9 @@ export type MachineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   model?: boolean
   status?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  alerts?: boolean | Prisma.Machine$alertsArgs<ExtArgs>
+  tickets?: boolean | Prisma.Machine$ticketsArgs<ExtArgs>
+  _count?: boolean | Prisma.MachineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["machine"]>
 
 export type MachineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -478,6 +678,9 @@ export type MachineSelectScalar = {
 export type MachineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "name" | "model" | "status", ExtArgs["result"]["machine"]>
 export type MachineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  alerts?: boolean | Prisma.Machine$alertsArgs<ExtArgs>
+  tickets?: boolean | Prisma.Machine$ticketsArgs<ExtArgs>
+  _count?: boolean | Prisma.MachineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MachineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -490,6 +693,8 @@ export type $MachinePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Machine"
   objects: {
     customer: Prisma.$CustomerPayload<ExtArgs>
+    alerts: Prisma.$AlertPayload<ExtArgs>[]
+    tickets: Prisma.$TicketPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -892,6 +1097,8 @@ readonly fields: MachineFieldRefs;
 export interface Prisma__MachineClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  alerts<T extends Prisma.Machine$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Machine$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tickets<T extends Prisma.Machine$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Machine$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1324,6 +1531,54 @@ export type MachineDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Machines to delete.
    */
   limit?: number
+}
+
+/**
+ * Machine.alerts
+ */
+export type Machine$alertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Alert
+   */
+  select?: Prisma.AlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Alert
+   */
+  omit?: Prisma.AlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlertInclude<ExtArgs> | null
+  where?: Prisma.AlertWhereInput
+  orderBy?: Prisma.AlertOrderByWithRelationInput | Prisma.AlertOrderByWithRelationInput[]
+  cursor?: Prisma.AlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AlertScalarFieldEnum | Prisma.AlertScalarFieldEnum[]
+}
+
+/**
+ * Machine.tickets
+ */
+export type Machine$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ticket
+   */
+  select?: Prisma.TicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ticket
+   */
+  omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  where?: Prisma.TicketWhereInput
+  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
+  cursor?: Prisma.TicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
 }
 
 /**

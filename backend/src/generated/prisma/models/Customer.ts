@@ -158,13 +158,17 @@ export type CustomerWhereInput = {
   NOT?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[]
   id?: Prisma.StringFilter<"Customer"> | string
   name?: Prisma.StringFilter<"Customer"> | string
+  users?: Prisma.UserListRelationFilter
   machines?: Prisma.MachineListRelationFilter
+  documents?: Prisma.DocumentListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  users?: Prisma.UserOrderByRelationAggregateInput
   machines?: Prisma.MachineOrderByRelationAggregateInput
+  documents?: Prisma.DocumentOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -173,7 +177,9 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CustomerWhereInput[]
   NOT?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[]
   name?: Prisma.StringFilter<"Customer"> | string
+  users?: Prisma.UserListRelationFilter
   machines?: Prisma.MachineListRelationFilter
+  documents?: Prisma.DocumentListRelationFilter
 }, "id">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -195,25 +201,33 @@ export type CustomerScalarWhereWithAggregatesInput = {
 export type CustomerCreateInput = {
   id?: string
   name: string
+  users?: Prisma.UserCreateNestedManyWithoutCustomerInput
   machines?: Prisma.MachineCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
   id?: string
   name: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCustomerInput
   machines?: Prisma.MachineUncheckedCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutCustomerNestedInput
   machines?: Prisma.MachineUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutCustomerNestedInput
   machines?: Prisma.MachineUncheckedUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -246,6 +260,11 @@ export type CustomerMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
 }
 
+export type CustomerNullableScalarRelationFilter = {
+  is?: Prisma.CustomerWhereInput | null
+  isNot?: Prisma.CustomerWhereInput | null
+}
+
 export type CustomerScalarRelationFilter = {
   is?: Prisma.CustomerWhereInput
   isNot?: Prisma.CustomerWhereInput
@@ -253,6 +272,22 @@ export type CustomerScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type CustomerCreateNestedOneWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutUsersInput, Prisma.CustomerUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutUsersInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutUsersInput, Prisma.CustomerUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutUsersInput
+  upsert?: Prisma.CustomerUpsertWithoutUsersInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutUsersInput, Prisma.CustomerUpdateWithoutUsersInput>, Prisma.CustomerUncheckedUpdateWithoutUsersInput>
 }
 
 export type CustomerCreateNestedOneWithoutMachinesInput = {
@@ -269,14 +304,78 @@ export type CustomerUpdateOneRequiredWithoutMachinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutMachinesInput, Prisma.CustomerUpdateWithoutMachinesInput>, Prisma.CustomerUncheckedUpdateWithoutMachinesInput>
 }
 
+export type CustomerCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutDocumentsInput, Prisma.CustomerUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutDocumentsInput, Prisma.CustomerUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.CustomerUpsertWithoutDocumentsInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutDocumentsInput, Prisma.CustomerUpdateWithoutDocumentsInput>, Prisma.CustomerUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type CustomerCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  machines?: Prisma.MachineCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  machines?: Prisma.MachineUncheckedCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutUsersInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutUsersInput, Prisma.CustomerUncheckedCreateWithoutUsersInput>
+}
+
+export type CustomerUpsertWithoutUsersInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutUsersInput, Prisma.CustomerUncheckedUpdateWithoutUsersInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutUsersInput, Prisma.CustomerUncheckedCreateWithoutUsersInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutUsersInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutUsersInput, Prisma.CustomerUncheckedUpdateWithoutUsersInput>
+}
+
+export type CustomerUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  machines?: Prisma.MachineUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  machines?: Prisma.MachineUncheckedUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
 export type CustomerCreateWithoutMachinesInput = {
   id?: string
   name: string
+  users?: Prisma.UserCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutMachinesInput = {
   id?: string
   name: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCustomerInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutMachinesInput = {
@@ -298,11 +397,59 @@ export type CustomerUpdateToOneWithWhereWithoutMachinesInput = {
 export type CustomerUpdateWithoutMachinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutMachinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutCustomerNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutDocumentsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserCreateNestedManyWithoutCustomerInput
+  machines?: Prisma.MachineCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  name: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCustomerInput
+  machines?: Prisma.MachineUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutDocumentsInput, Prisma.CustomerUncheckedCreateWithoutDocumentsInput>
+}
+
+export type CustomerUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutDocumentsInput, Prisma.CustomerUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutDocumentsInput, Prisma.CustomerUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutDocumentsInput, Prisma.CustomerUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type CustomerUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutCustomerNestedInput
+  machines?: Prisma.MachineUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutCustomerNestedInput
+  machines?: Prisma.MachineUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -311,11 +458,15 @@ export type CustomerUncheckedUpdateWithoutMachinesInput = {
  */
 
 export type CustomerCountOutputType = {
+  users: number
   machines: number
+  documents: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  users?: boolean | CustomerCountOutputTypeCountUsersArgs
   machines?: boolean | CustomerCountOutputTypeCountMachinesArgs
+  documents?: boolean | CustomerCountOutputTypeCountDocumentsArgs
 }
 
 /**
@@ -331,15 +482,31 @@ export type CustomerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * CustomerCountOutputType without action
  */
+export type CustomerCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
 export type CustomerCountOutputTypeCountMachinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MachineWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentWhereInput
 }
 
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  users?: boolean | Prisma.Customer$usersArgs<ExtArgs>
   machines?: boolean | Prisma.Customer$machinesArgs<ExtArgs>
+  documents?: boolean | Prisma.Customer$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -360,7 +527,9 @@ export type CustomerSelectScalar = {
 
 export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  users?: boolean | Prisma.Customer$usersArgs<ExtArgs>
   machines?: boolean | Prisma.Customer$machinesArgs<ExtArgs>
+  documents?: boolean | Prisma.Customer$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -369,7 +538,9 @@ export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Customer"
   objects: {
+    users: Prisma.$UserPayload<ExtArgs>[]
     machines: Prisma.$MachinePayload<ExtArgs>[]
+    documents: Prisma.$DocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -768,7 +939,9 @@ readonly fields: CustomerFieldRefs;
  */
 export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  users<T extends Prisma.Customer$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   machines<T extends Prisma.Customer$machinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$machinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MachinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.Customer$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1193,6 +1366,30 @@ export type CustomerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Customer.users
+ */
+export type Customer$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  cursor?: Prisma.UserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
  * Customer.machines
  */
 export type Customer$machinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1214,6 +1411,30 @@ export type Customer$machinesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.MachineScalarFieldEnum | Prisma.MachineScalarFieldEnum[]
+}
+
+/**
+ * Customer.documents
+ */
+export type Customer$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Document
+   */
+  select?: Prisma.DocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Document
+   */
+  omit?: Prisma.DocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentInclude<ExtArgs> | null
+  where?: Prisma.DocumentWhereInput
+  orderBy?: Prisma.DocumentOrderByWithRelationInput | Prisma.DocumentOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
 }
 
 /**
