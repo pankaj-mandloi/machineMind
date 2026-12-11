@@ -1,16 +1,43 @@
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
   provider = "postgresql"
+  extensions = [vector]
+}
+
+enum Role {
+  CUSTOMER
+  ENGINEER
+  ADMIN
+}
+
+enum TicketStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 model Customer {
-  id       String    @id @default(uuid())
-  name     String
-  machines Machine[]
+  id        String     @id @default(uuid())
+  name      String
+  users     User[]
+  machines  Machine[]
+  documents Document[]
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(CUSTOMER)
+  customerId   String?
+  customer     Customer?     @relation(fields: [customerId], references: [id])
+  auditLogs    AuditLog[]
+  conversations Conversation[]
 }
 
 model Machine {
@@ -20,4 +47,75 @@ model Machine {
   model      String
   status     String
   customer   Customer @relation(fields: [customerId], references: [id])
+  alerts     Alert[]
+  tickets    Ticket[]
+}
+
+model Alert {
+  id        String   @id @default(uuid())
+  machineId String
+  type      String
+  severity  String
+  createdAt DateTime @default(now())
+  resolved  Boolean  @default(false)
+  machine   Machine  @relation(fields: [machineId], references: [id])
+}
+
+model Document {
+  id           String   @id @default(uuid())
+  title        String
+  customerId   String?
+  allowedRoles String[]
+  uploadedBy   String
+  customer     Customer? @relation(fields: [customerId], references: [id])
+  chunks       Chunk[]
+}
+
+model Chunk {
+  id         String   @id @default(uuid())
+  documentId String
+  page       Int
+  text       String
+  embedding  Unsupported("vector(768)")
+  document   Document @relation(fields: [documentId], references: [id])
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  userId    String
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id])
+  messages  Message[]
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  role           String
+  content        String
+  citations      Json?
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model Ticket {
+  id         String       @id @default(uuid())
+  machineId  String
+  proposedBy String
+  status     TicketStatus @default(PENDING)
+  approvedBy String?
+  createdAt  DateTime     @default(now())
+  machine    Machine      @relation(fields: [machineId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  action    String
+  toolName  String
+  input     Json
+  result    Json
+  tokens    Int?
+  cost      Float?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
